@@ -1,0 +1,48 @@
+# --- Dat Project Specific ---
+# Build output and generated code
+docs/build/
+generated/
+
+# --- Python & Environment ---
+# Virtual environments and dependencies
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# --- Documentation & IDE ---
+# Sphinx and IDE specific files
+docs/_build/
+.idea/
+.vscode/
+
+# --- Unit Test & Coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- System Files ---
+.DS_Store
+Thumbs.db
+
+# --- Standard Python Template ---
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Translations
+*.mo
+*.pot
+
+# Logs and databases
+*.log
+db.sqlite3
+
+# Mypy / Type checking
+.mypy_cache/
+.pytype/

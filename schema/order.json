@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DatOrder",
+  "description": "مدل داده‌ای سفارش‌ها",
+  "type": "object",
+  "required": [
+    "orderId",
+    "status"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "totalAmount": {
+      "type": "number"
+    }
+  }
+}

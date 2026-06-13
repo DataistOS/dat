@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DatAccount",
+  "description": "مدل داده‌ای حساب کاربری",
+  "type": "object",
+  "required": [
+    "accountId",
+    "balance"
+  ],
+  "properties": {
+    "accountId": {
+      "type": "string"
+    },
+    "balance": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "default": "IRT"
+    }
+  }
+}

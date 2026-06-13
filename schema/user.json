@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DatUser",
+  "description": "مدل داده‌ای کاربر در اکوسیستم آشا و داد",
+  "type": "object",
+  "required": [
+    "id",
+    "username",
+    "email"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "username": {
+      "type": "string",
+      "minLength": 3
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
