@@ -5,18 +5,23 @@ import sys
 project = 'Dat'
 copyright = '2026, Hadi Mottale'
 author = 'Hadi Mottale'
-release = '0.1.0'
+release = '0.1.1'
 
 # -- General configuration ---------------------------------------------------
 extensions = [
     'myst_parser',
     'sphinx_design',
     'sphinx_rtd_theme',
+    'sphinx_multiversion',  # Added for multiversion support
 ]
 
 templates_path = ['_templates']
 exclude_patterns = []
 language = 'fa'
+
+# -- Multiversion configuration ----------------------------------------------
+smv_branch_whitelist = r'^(main|heuristic)$'
+smv_remote_whitelist = r'^origin$'
 
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'sphinx_rtd_theme'
@@ -29,7 +34,7 @@ html_theme_options = {
     'style_external_links': True,
 }
 
-# Define context variables to avoid UndefinedError
+# Define context variables for templates
 html_context = {
     'current_version': 'stable',
     'current_release': release,
@@ -37,7 +42,7 @@ html_context = {
     'downloads': [],
 }
 
-# Sidebar configuration to include the custom versions template
+# Sidebar configuration
 html_sidebars = {
     '**': ['searchbox.html', 'navigation.html', 'versions.html']
 }
