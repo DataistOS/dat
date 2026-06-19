@@ -5,7 +5,7 @@ import sys
 project = 'Dat'
 copyright = '2026, Hadi Mottale'
 author = 'Hadi Mottale'
-release = '0.1.1'
+release = '0.1.2'
 
 # -- General configuration ---------------------------------------------------
 extensions = [
