@@ -1,43 +1,23 @@
 /* ==========================================================================
-   Design Tokens Integration (Source of Truth)
-   ========================================================================== */
-
-/* @import url('../../../build/css/tokens.css'); */
-
-/* ==========================================================================
-   Typography & Base Layout
+   Typography, Base Layout & Main Content
    ========================================================================== */
 
 @import url('https://cdnjs.cloudflare.com/ajax/libs/vazirmatn/33.0.3/vazirmatn.css');
 
-body, h1, h2, h3, h4, h5, h6, .wy-nav-side, .wy-menu-vertical a, .wy-nav-top, .rst-versions {
+body, h1, h2, h3, h4, h5, h6, .wy-nav-side, .wy-menu-vertical a, .wy-nav-top, .rst-versions, .rst-versions * {
   font-family: 'Vazirmatn', sans-serif !important;
 }
 
-body {
-  direction: rtl !important;
-  text-align: right !important;
+body, .wy-nav-content, .wy-uid-page {
   background: #1a1b26 !important;
   color: #a9b1d6 !important;
+  direction: rtl !important;
+  text-align: right !important;
 }
 
 p, li {
   text-align: justify;
   text-justify: inter-word;
-  direction: rtl !important;
-}
-
-/* ... (بقیه کدهای شما بدون تغییر) ... */
-/* تمامی کدهای شما بعد از این خط اضافه شده است */
-
-.wy-nav-content-wrap {
-  margin-right: 300px !important;
-  margin-left: 0 !important;
-  background: #1a1b26 !important;
-}
-
-.wy-uid-page, .wy-nav-content {
-  background: #1a1b26 !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -50,11 +30,18 @@ hr {
 
 .rst-content img, .rst-content .figure {
   display: block !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin: 0 auto !important;
 }
 
-/* RTL Sidebar & Navigation */
+.wy-nav-content-wrap {
+  margin-right: 300px !important;
+  margin-left: 0 !important;
+}
+
+/* ==========================================================================
+   RTL Sidebar & Navigation
+   ========================================================================== */
+
 .wy-nav-side {
   right: 0 !important;
   left: auto !important;
@@ -81,6 +68,9 @@ hr {
 
 .wy-menu-vertical a {
   color: #9ab3de !important;
+  text-align: right !important;
+  white-space: normal !important;
+  line-height: 1.6 !important;
 }
 
 .wy-menu-vertical li.on a, .wy-menu-vertical li.current a, .wy-menu-vertical a:hover {
@@ -88,12 +78,6 @@ hr {
   color: #ff9e64 !important;
 }
 
-.wy-menu-vertical li a {
-  white-space: normal !important;
-  line-height: 1.6 !important;
-}
-
-/* Mobile Header & Links */
 .wy-nav-top {
   direction: rtl !important;
   background: #16161e !important;
@@ -116,32 +100,29 @@ a:hover {
   color: #73daca !important;
 }
 
-/* Buttons & Footer */
-.btn-neutral {
-  background-color: #24283b !important;
-  color: #a9b1d6 !important;
-  border: 1px solid #3b4261 !important;
+/* ==========================================================================
+   Code Blocks & Inline Code
+   ========================================================================== */
+
+div.highlight {
+  background-color: #1e1e1e !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  margin: 20px 0 !important;
+  border: 1px solid #333 !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  overflow: hidden;
 }
 
-.btn-neutral:hover {
-  background-color: #ff9e64 !important;
-  color: #16161e !important;
-  border-color: #ff9e64 !important;
-}
-
-.rst-footer-buttons {
-  display: flex !important;
-  flex-direction: row-reverse !important;
-}
-
-/* Code Blocks */
-.rst-content div[class^='highlight'] pre, .rst-content pre.literal-block {
-  background: #101014 !important;
+div.highlight pre, .rst-content div[class^='highlight'] pre, .rst-content pre.literal-block {
+  background: transparent !important;
   color: #9ece6a !important;
-  border-radius: 8px;
-  padding: 14px;
-  border: 1px solid #24283b;
-  font-family: 'Courier New', Courier, monospace !important;
+  font-family: 'Fira Code', 'Consolas', monospace !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  padding: 16px !important;
+  margin: 0 !important;
+  border: none !important;
   direction: ltr !important;
   text-align: left !important;
   overflow-x: auto;
@@ -158,14 +139,25 @@ a:hover {
   border: 1px solid #3b4261;
 }
 
-/* Data Tables */
+.highlight .kn { color: #c678dd !important; }
+.highlight .s1 { color: #98c379 !important; }
+
+/* ==========================================================================
+   Data Tables
+   ========================================================================== */
+
 .rst-content table.docutils {
   background-color: #1b1e26 !important;
   border: 1px solid #24283b !important;
 }
 
-.rst-content table.docutils tr:nth-child(odd) { background-color: #1b1e26 !important; }
-.rst-content table.docutils tr:nth-child(even) { background-color: #232733 !important; }
+.rst-content table.docutils tr:nth-child(odd), .rst-content table.docutils tr:nth-child(odd) td {
+  background-color: #1b1e26 !important;
+}
+
+.rst-content table.docutils tr:nth-child(even), .rst-content table.docutils tr:nth-child(even) td {
+  background-color: #232733 !important;
+}
 
 .rst-content table.docutils th {
   background-color: #1f2335 !important;
@@ -178,20 +170,50 @@ a:hover {
   border: 1px solid #24283b !important;
 }
 
-/* Admonitions */
-.rst-content .admonition {
+.rst-content table.docutils td a {
+  color: #41a6b5 !important;
+}
+
+.rst-content table.docutils td a:hover {
+  color: #73daca !important;
+}
+
+/* ==========================================================================
+   Admonitions & Blocks
+   ========================================================================== */
+
+.rst-content .admonition, div.admonition {
   background-color: #1f2335 !important;
   border: 1px solid #3b4261 !important;
   color: #a9b1d6 !important;
 }
 
-.rst-content .admonition .admonition-title {
+.rst-content .admonition .admonition-title, div.admonition p.admonition-title {
   background-color: #24283b !important;
   color: #7aa2f7 !important;
   border-bottom: 1px solid #3b4261 !important;
 }
 
-/* Version Flyout */
+.rst-content .admonition.info, .rst-content .admonition.note, div.admonition.info, div.admonition.note {
+  border-right: 4px solid #7aa2f7 !important;
+}
+
+.rst-content .admonition.important, .rst-content .admonition.warning, div.admonition.important, div.admonition.warning {
+  border-right: 4px solid #ff9e64 !important;
+}
+
+.rst-content .admonition.info .admonition-title, .rst-content .admonition.note .admonition-title {
+  color: #7aa2f7 !important;
+}
+
+.rst-content .admonition.important .admonition-title, .rst-content .admonition.warning .admonition-title {
+  color: #ff9e64 !important;
+}
+
+/* ==========================================================================
+   Version Flyout Menu
+   ========================================================================== */
+
 .rst-versions {
   position: fixed !important;
   bottom: 0 !important;
@@ -202,41 +224,98 @@ a:hover {
   border-right: 1px solid #3b4261 !important;
   z-index: 400 !important;
   direction: rtl !important;
-  font-family: 'Vazirmatn', sans-serif !important;
 }
 
-/* Vazirmatn Force */
-.rst-versions, .rst-versions * {
-  font-family: 'Vazirmatn', sans-serif !important;
+.rst-versions .rst-current-version {
+  padding: 8px 12px !important;
+  display: block !important;
+  cursor: pointer !important;
+  background: #1f2335 !important;
+  color: #a9b1d6 !important;
+  font-weight: bold !important;
+  text-align: right !important;
+  font-size: 80% !important;
 }
 
+.rst-versions .rst-current-version .fa-caret-down { float: left !important; margin-top: 3px !important; }
+
+.rst-versions .rst-other-versions {
+  display: none !important;
+  padding: 5px 10px !important;
+  background: #16161e !important;
+}
+
+.rst-versions.shift-up .rst-other-versions, .rst-versions:hover .rst-other-versions { display: block !important; }
+
+.rst-versions dl { margin-bottom: 4px !important; }
+
+.rst-versions dt {
+  font-weight: bold !important;
+  font-size: 75% !important;
+  color: #ff9e64 !important;
+  text-transform: uppercase !important;
+  margin-bottom: 2px !important;
+}
+
+.rst-versions dd { display: block !important; margin-right: 5px !important; margin-left: 0 !important; margin-bottom: 2px !important; }
+
+.rst-versions a {
+  color: #7aa2f7 !important;
+  text-decoration: none !important;
+  font-size: 80% !important;
+  line-height: 1.2 !important;
+}
+
+.rst-versions a:hover { color: #73daca !important; }
 
 /* ==========================================================================
-   Token Swatches - Global Styles (Applied to all Sphinx tables)
+   Logo & Breadcrumbs
    ========================================================================== */
 
-.swatch-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 40px;
-    height: 100%;
-    background-color: #16161e !important;
-    border-radius: 4px;
+.wy-side-nav-search a img.logo {
+  max-width: 80px !important;
+  width: 80px !important;
+  height: auto !important;
+  margin: 0 auto 15px auto !important;
+  display: block !important;
 }
 
-.token-swatch {
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-    border: 1px solid #3b4261;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+.wy-breadcrumbs {
+  direction: rtl !important;
+  text-align: right !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  list-style: none !important;
+  padding: 0 !important;
 }
 
-.rst-content table.docutils td:has(.swatch-container) {
-    background-color: #16161e !important;
-    text-align: center;
-    padding: 4px !important;
+.wy-breadcrumbs li { display: inline-flex !important; align-items: center !important; }
+
+.wy-breadcrumbs li a i.fa-home { margin-left: 6px !important; }
+
+.wy-breadcrumbs-aside { margin-right: auto !important; margin-left: 0 !important; padding: 0 !important; }
+
+.wy-breadcrumbs-aside a {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
 }
 
+.wy-breadcrumbs-aside a::before {
+  content: "ویرایش" !important;
+  font-size: 13px !important;
+  color: #41a6b5 !important;
+}
 
+.wy-breadcrumbs-aside a:hover::before { color: #73daca !important; }
+
+.wy-breadcrumbs-aside a i.fa-github {
+  font-size: 14px !important;
+  color: #41a6b5 !important;
+  margin-right: 6px !important;
+  display: inline-block !important;
+}
+
+.wy-breadcrumbs-aside a:hover i.fa-github { color: #73daca !important; }

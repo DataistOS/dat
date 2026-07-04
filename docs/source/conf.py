@@ -1,11 +1,27 @@
 import os
 import sys
 
-# -- Project information -----------------------------------------------------
+# -- Project Information -----------------------------------------------------
+
 project = 'Dat'
 copyright = '2026, Hadi Mottale'
 author = 'Hadi Mottale'
-release = '0.1.2'
+
+# Dynamic version reading from VERSION file in project root
+
+base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+version_file = os.path.join(base_dir, 'VERSION')
+
+try:
+    with open(version_file, 'r') as f:
+        content = f.read().strip()
+        release = content.split('"')[1] if 'echo "' in content else content
+except Exception as e:
+    print(f"DEBUG: Error reading VERSION from {version_file}: {e}")
+    release = '0.0.1'
+
+version = release
+release = release
 
 # -- General configuration ---------------------------------------------------
 extensions = [
