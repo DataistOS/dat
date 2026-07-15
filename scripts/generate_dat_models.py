@@ -1,3 +1,9 @@
+# This script serves as the primary code generator for the Dataist ecosystem,
+# responsible for transforming standardized JSON schemas into type-safe Dart
+# model classes. By automating model instantiation and JSON serialization,
+# it ensures consistent data structures across client applications and reduces
+# the risk of manual implementation errors during development.
+
 import json
 import os
 import glob

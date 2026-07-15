@@ -1,3 +1,9 @@
+# This utility automates the generation of technical documentation for the
+# Dataist data models by parsing JSON schemas into structured Markdown files.
+# It bridges the gap between raw data definitions and human-readable documentation,
+# ensuring that the internal schema registry is always synchronized with the
+# project's knowledge base and accessible to the development team.
+
 import json
 import os
 import glob

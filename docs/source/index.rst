@@ -14,11 +14,16 @@ Welcome to Dat's documentation!
    models/account
    models/order
 
+.. toctree::
+   :maxdepth: 2
+   :caption: پروتکل رویدادها (Bon)
+
+   events/order.paid
+   events/user.registered
+
 Indices and tables
 ==================
 
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
-
-

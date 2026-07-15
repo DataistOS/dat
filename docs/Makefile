@@ -1,18 +1,18 @@
-# Sphinx documentation build configuration
-# Optimized for sphinx-multiversion
-
 SPHINXOPTS    ?=
-# Use sphinx-multiversion instead of standard sphinx-build
 SPHINXBUILD   ?= sphinx-multiversion
 SOURCEDIR     = source
 BUILDDIR      = build
 
-.PHONY: help Makefile
+.PHONY: help Makefile html
 
-# Help target
+html:
+	@echo "--- Running Multiversion Build ---"
+	@mkdir -p $(BUILDDIR)
+	# Explicitly point to the source directory containing conf.py
+	@$(SPHINXBUILD) "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS)
+
 help:
-	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS)
 
-# Catch-all target: route all unknown targets to sphinx-multiversion
 %: Makefile
-	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS)
